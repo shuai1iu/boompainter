@@ -1,0 +1,23 @@
+# BoomPainter - Google App Engine 配置
+# 用于部署到 Google Cloud
+
+runtime: nodejs20
+
+env_variables:
+  NODE_ENV: "production"
+  # 请在 Google Cloud Console 中设置 GOOGLE_API_KEY 环境变量
+
+handlers:
+  - url: /api/.*
+    script: auto
+    secure: always
+
+  - url: /(.*\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot))$
+    static_files: dist/\1
+    upload: dist/.*\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$
+    secure: always
+
+  - url: /.*
+    static_files: dist/index.html
+    upload: dist/index.html
+    secure: always
